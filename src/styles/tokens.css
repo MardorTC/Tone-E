@@ -1,0 +1,48 @@
+:root {
+  /* Studio surfaces — obsidian charcoal without purple hues */
+  --bg-canvas: #0b0e13;
+  --bg-surface: #131821;
+  --bg-surface-elevated: #1a202c;
+  --bg-recessed: #0e1219;
+  --bg-hover: #212836;
+
+  /* Hairlines & borders */
+  --border-subtle: rgba(255, 255, 255, 0.075);
+  --border-medium: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Typography */
+  --text-primary: #eef2f7;
+  --text-secondary: #9aa5b6;
+  --text-muted: #6c778a;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Studio hardware accent — warm amber/gold */
+  --accent: #f0a830;
+  --accent-hover: #f6b84d;
+  --accent-dim: rgba(240, 168, 48, 0.14);
+  --accent-ink: #120d04;
+
+  /* Functional vocal feedback colors */
+  --tune-good: #26c281;
+  --tune-good-bg: rgba(38, 194, 129, 0.13);
+  --tune-close: #f0a830;
+  --tune-close-bg: rgba(240, 168, 48, 0.14);
+  --tune-off: #ea5455;
+  --tune-off-bg: rgba(234, 84, 85, 0.14);
+  --tune-octave: #56b4e9;
+  --tune-octave-bg: rgba(86, 180, 233, 0.14);
+
+  /* Radii & shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
+
+  /* Layout */
+  --max-width: 1140px;
+  --header-height: 64px;
+}
