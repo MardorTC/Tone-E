@@ -1,7 +1,11 @@
-import { useEffect, useState } from 'react';
-import { BarChart3, Compass, ListMusic } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { BarChart3, BookOpen, Compass, SlidersHorizontal } from 'lucide-react';
 import type { SessionEvaluation } from './evaluation/evaluator';
-import { STRICTNESS_ORDER, STRICTNESS_PROFILES, type StrictnessLevel } from './evaluation/strictness';
+import {
+  STRICTNESS_ORDER,
+  STRICTNESS_PROFILES,
+  type StrictnessLevel,
+} from './evaluation/strictness';
 import {
   getExerciseById,
   getNextExercise,
@@ -29,10 +33,31 @@ export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('path');
   const [activeExerciseId, setActiveExerciseId] = useState<string | null>(null);
   const [showCalibration, setShowCalibration] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+
+  const settingsRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     saveAppState(appState);
   }, [appState]);
+
+  useEffect(() => {
+    if (!showSettings) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (settingsRef.current && !settingsRef.current.contains(e.target as Node)) {
+        setShowSettings(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowSettings(false);
+    };
+    window.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      window.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, [showSettings]);
 
   const activeExercise: ExerciseDefinition | undefined = activeExerciseId
     ? getExerciseById(activeExerciseId)
@@ -81,18 +106,18 @@ export function App() {
             }}
           >
             <span className="brand-mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
                 <path
                   d="M4 16V8M9 19V5M14 15V9M19 17V7"
-                  stroke="#f0a830"
-                  strokeWidth="2.4"
+                  stroke="#ffffff"
+                  strokeWidth="2.8"
                   strokeLinecap="round"
                 />
               </svg>
             </span>
             <span>
               <span className="brand-name">Tone-E</span>
-              <span className="brand-sub">Estudio vocal</span>
+              <span className="brand-sub">Aprende a cantar</span>
             </span>
           </button>
 
@@ -106,8 +131,8 @@ export function App() {
                 setActiveTab('path');
               }}
             >
-              <ListMusic size={15} />
-              Ruta vocal
+              <BookOpen size={16} />
+              Aprender
             </button>
             <button
               id="nav-tuner"
@@ -118,8 +143,8 @@ export function App() {
                 setActiveTab('tuner');
               }}
             >
-              <Compass size={15} />
-              Afinador libre
+              <Compass size={16} />
+              Afinador
             </button>
             <button
               id="nav-progress"
@@ -130,53 +155,12 @@ export function App() {
                 setActiveTab('progress');
               }}
             >
-              <BarChart3 size={15} />
-              Mi progreso
+              <BarChart3 size={16} />
+              Progreso
             </button>
           </nav>
 
-          <div className="header-controls">
-            {/* Notation toggle */}
-            <div className="segmented" role="group" aria-label="Formato de notación musical">
-              {(
-                [
-                  { id: 'both', label: 'Do·C' },
-                  { id: 'latin', label: 'Do' },
-                  { id: 'anglo', label: 'C' },
-                ] as Array<{ id: NotationMode; label: string }>
-              ).map((item) => (
-                <button
-                  key={item.id}
-                  id={`notation-${item.id}`}
-                  type="button"
-                  aria-pressed={preferences.notation === item.id}
-                  className={`segmented-btn mono ${preferences.notation === item.id ? 'active' : ''}`}
-                  onClick={() => updatePreferences({ notation: item.id })}
-                  title={`Notación ${item.label}`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Strictness selector */}
-            <div className="segmented" role="group" aria-label="Nivel de exigencia">
-              {STRICTNESS_ORDER.map((lvl: StrictnessLevel) => (
-                <button
-                  key={lvl}
-                  id={`strictness-${lvl}`}
-                  type="button"
-                  aria-pressed={preferences.strictness === lvl}
-                  className={`segmented-btn ${preferences.strictness === lvl ? 'active' : ''}`}
-                  onClick={() => updatePreferences({ strictness: lvl })}
-                  title={STRICTNESS_PROFILES[lvl].description}
-                >
-                  {STRICTNESS_PROFILES[lvl].shortLabel}
-                </button>
-              ))}
-            </div>
-
-            {/* Vocal Range pill */}
+          <div className="header-controls" ref={settingsRef}>
             <button
               id="header-range-btn"
               type="button"
@@ -190,6 +174,73 @@ export function App() {
               {formatMidiNote(vocalRange.minMidi, preferences.notation)} –{' '}
               {formatMidiNote(vocalRange.maxMidi, preferences.notation)}
             </button>
+
+            <button
+              id="header-settings-btn"
+              type="button"
+              className="range-chip"
+              aria-expanded={showSettings}
+              onClick={() => setShowSettings((open) => !open)}
+              title="Cambiar notación musical y nivel de exigencia"
+            >
+              <SlidersHorizontal size={15} />
+              Ajustes
+            </button>
+
+            {showSettings && (
+              <div className="settings-popover" id="settings-popover" role="dialog" aria-label="Ajustes de práctica">
+                <div>
+                  <div className="stat-label" style={{ marginBottom: '6px' }}>
+                    Notación musical
+                  </div>
+                  <div className="segmented" style={{ width: '100%' }} role="group" aria-label="Formato de notación musical">
+                    {(
+                      [
+                        { id: 'both', label: 'Do · C' },
+                        { id: 'latin', label: 'Do Re Mi' },
+                        { id: 'anglo', label: 'C D E' },
+                      ] as Array<{ id: NotationMode; label: string }>
+                    ).map((item) => (
+                      <button
+                        key={item.id}
+                        id={`notation-${item.id}`}
+                        type="button"
+                        style={{ flex: 1 }}
+                        aria-pressed={preferences.notation === item.id}
+                        className={`segmented-btn ${preferences.notation === item.id ? 'active' : ''}`}
+                        onClick={() => updatePreferences({ notation: item.id })}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="stat-label" style={{ marginBottom: '6px' }}>
+                    Exigencia de evaluación
+                  </div>
+                  <div className="segmented" style={{ width: '100%' }} role="group" aria-label="Nivel de exigencia">
+                    {STRICTNESS_ORDER.map((lvl: StrictnessLevel) => (
+                      <button
+                        key={lvl}
+                        id={`strictness-${lvl}`}
+                        type="button"
+                        style={{ flex: 1 }}
+                        aria-pressed={preferences.strictness === lvl}
+                        className={`segmented-btn ${preferences.strictness === lvl ? 'active' : ''}`}
+                        onClick={() => updatePreferences({ strictness: lvl })}
+                      >
+                        {STRICTNESS_PROFILES[lvl].shortLabel}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="level-meta" style={{ margin: '6px 0 0', fontSize: '0.78rem' }}>
+                    {STRICTNESS_PROFILES[preferences.strictness].description}
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </header>
@@ -202,6 +253,7 @@ export function App() {
             vocalRange={vocalRange}
             preferences={preferences}
             hasNextExercise={Boolean(nextExercise)}
+            hasPriorAttempts={Boolean(appState.bestByExercise[activeExercise.id]?.attempts)}
             onUpdatePreferences={updatePreferences}
             onCompleteSession={handleCompleteSession}
             onBackToPath={() => setActiveExerciseId(null)}

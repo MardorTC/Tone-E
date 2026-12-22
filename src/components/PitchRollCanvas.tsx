@@ -21,21 +21,22 @@ interface PitchRollCanvasProps {
 }
 
 const COLORS = {
-  bg: '#0e1219',
-  laneAlt: 'rgba(255, 255, 255, 0.018)',
-  laneLine: 'rgba(255, 255, 255, 0.055)',
-  beatLine: 'rgba(255, 255, 255, 0.045)',
-  axisBg: '#0b0e14',
-  axisText: '#8c97aa',
-  targetFill: 'rgba(240, 168, 48, 0.17)',
-  targetStroke: 'rgba(240, 168, 48, 0.62)',
-  targetBand: 'rgba(38, 194, 129, 0.14)',
-  targetText: '#f6d594',
-  good: '#26c281',
-  close: '#f0a830',
-  off: '#ea5455',
-  octave: '#56b4e9',
-  playhead: '#f0a830',
+  bg: '#fbfcfe',
+  laneAlt: '#f4f7fb',
+  laneLine: '#e7edf4',
+  beatLine: '#e5ecf3',
+  axisBg: '#ffffff',
+  axisText: '#64748b',
+  axisTargetText: '#1e293b',
+  targetFill: 'rgba(28, 176, 246, 0.16)',
+  targetStroke: '#1cb0f6',
+  targetBand: 'rgba(88, 204, 2, 0.14)',
+  targetText: '#0c5c85',
+  good: '#2bb656',
+  close: '#f59e0b',
+  off: '#ff4b4b',
+  octave: '#1cb0f6',
+  playhead: '#ff9600',
 };
 
 export function PitchRollCanvas({
@@ -153,8 +154,8 @@ export function PitchRollCanvas({
       ctx.stroke();
 
       // Exact center target line
-      ctx.strokeStyle = 'rgba(240, 168, 48, 0.78)';
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(28, 176, 246, 0.72)';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.moveTo(x + 4, yCenter);
       ctx.lineTo(x + w - 4, yCenter);
@@ -246,8 +247,8 @@ export function PitchRollCanvas({
     // Left pitch ruler overlay
     ctx.fillStyle = COLORS.axisBg;
     ctx.fillRect(0, 0, axisWidth - 1, height);
-    ctx.strokeStyle = 'rgba(255,255,255,0.09)';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#dce4ee';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(axisWidth, 0);
     ctx.lineTo(axisWidth, height);
@@ -265,7 +266,7 @@ export function PitchRollCanvas({
       ctx.font = isTarget
         ? '700 11px "JetBrains Mono", monospace'
         : '500 10px "JetBrains Mono", monospace';
-      ctx.fillStyle = isTarget ? '#eef2f7' : COLORS.axisText;
+      ctx.fillStyle = isTarget ? COLORS.axisTargetText : COLORS.axisText;
       ctx.fillText(formatMidiNote(m, notation), axisWidth - 8, y);
     }
 

@@ -60,4 +60,16 @@ describe('vocalRange transposition', () => {
     expect(tight.maxMidi - tight.minMidi).toBeGreaterThanOrEqual(10);
     expect(tight.calibrated).toBe(true);
   });
+
+  it('provides a complete gesture, sound, and video guide for every exercise', async () => {
+    const { getVocalGuideForExercise } = await import('../vocalGuides');
+    for (const ex of ALL_EXERCISES) {
+      const guide = getVocalGuideForExercise(ex.id);
+      expect(guide.syllableLabel.length).toBeGreaterThan(0);
+      expect(guide.postureSteps.length).toBe(3);
+      expect(guide.doExample.title.length).toBeGreaterThan(0);
+      expect(guide.avoidExample.title.length).toBeGreaterThan(0);
+      expect(guide.video.youtubeId.length).toBe(11);
+    }
+  });
 });

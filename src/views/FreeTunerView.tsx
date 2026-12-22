@@ -78,7 +78,7 @@ export function FreeTunerView({
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    ctx.fillStyle = '#0e1219';
+    ctx.fillStyle = '#fbfcfe';
     ctx.fillRect(0, 0, width, height);
 
     const now = performance.now();
@@ -94,7 +94,7 @@ export function FreeTunerView({
     const midiToY = (m: number) => padY + ((maxMidi - m) / span) * plotH;
 
     // Subtle horizontal semitone grid every 2 semitones
-    ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+    ctx.strokeStyle = '#e7edf4';
     ctx.lineWidth = 1;
     for (let m = Math.ceil(minMidi); m <= Math.floor(maxMidi); m += 2) {
       const y = midiToY(m);
@@ -109,10 +109,10 @@ export function FreeTunerView({
     if (lockedTargetRef.current !== null) {
       const yTarget = midiToY(lockedTargetRef.current);
       const bandPx = Math.max(6, (profile.inTuneCents / 100) * (plotH / span));
-      ctx.fillStyle = 'rgba(38, 194, 129, 0.16)';
+      ctx.fillStyle = 'rgba(88, 204, 2, 0.16)';
       ctx.fillRect(0, yTarget - bandPx, width, bandPx * 2);
-      ctx.strokeStyle = 'rgba(240, 168, 48, 0.75)';
-      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = '#1cb0f6';
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(0, yTarget);
       ctx.lineTo(width, yTarget);
@@ -120,7 +120,7 @@ export function FreeTunerView({
     }
 
     // Pitch history trace
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3.2;
     ctx.lineCap = 'round';
     let prev: { x: number; y: number; ts: number; m: number } | null = null;
 
@@ -136,10 +136,10 @@ export function FreeTunerView({
       const absC = Math.abs(pt.cents);
       const color =
         absC <= profile.inTuneCents
-          ? '#26c281'
+          ? '#2bb656'
           : absC <= profile.closeCents
-            ? '#f0a830'
-            : '#ea5455';
+            ? '#f59e0b'
+            : '#ff4b4b';
 
       if (prev && pt.ts - prev.ts < 140 && Math.abs(clampedM - prev.m) < 4) {
         ctx.strokeStyle = color;

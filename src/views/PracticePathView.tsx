@@ -1,10 +1,10 @@
 import {
-  CheckCircle2,
+  Check,
   Compass,
   Play,
   SlidersHorizontal,
+  Smile,
   Star,
-  Volume2,
 } from 'lucide-react';
 import {
   ALL_EXERCISES,
@@ -12,6 +12,7 @@ import {
   type ExerciseDefinition,
 } from '../music/curriculum';
 import { formatMidiNote, type NotationMode } from '../music/notes';
+import { getVocalGuideForExercise } from '../music/vocalGuides';
 import { transposeExerciseToRange, type VocalRange } from '../music/vocalRange';
 import type { ExerciseBestRecord } from '../storage/progressStore';
 
@@ -39,10 +40,10 @@ export function PracticePathView({
     vocalRange.preset === 'personalizado'
       ? 'Calibrado con tu voz'
       : vocalRange.preset === 'grave'
-        ? 'Perfil Voz Grave'
+        ? 'Voz Grave'
         : vocalRange.preset === 'aguda'
-          ? 'Perfil Voz Aguda'
-          : 'Perfil Voz Media';
+          ? 'Voz Aguda'
+          : 'Voz Media';
 
   const nextRecommended =
     ALL_EXERCISES.find((ex) => !bestByExercise[ex.id]?.passed) ?? ALL_EXERCISES[0];
@@ -51,10 +52,10 @@ export function PracticePathView({
     <div>
       <section className="page-hero">
         <div>
-          <h1>Ruta de entrenamiento vocal</h1>
+          <h1>Tu ruta para aprender a cantar</h1>
           <p>
-            Aprende a afinar desde cero en 5 niveles progresivos. Cada ejercicio se adapta
-            automáticamente a tu rango vocal cómodo y evalúa afinación, estabilidad, ritmo y aire.
+            Cada lección te enseña primero <strong>cómo colocar la boca, el aire y el sonido</strong>{' '}
+            con guía visual y video, y después evalúa tu voz en tiempo real.
           </p>
         </div>
 
@@ -66,7 +67,7 @@ export function PracticePathView({
             onClick={() => onSelectExercise(nextRecommended)}
           >
             <Play size={16} />
-            {completedCount === 0 ? 'Empezar Nivel 1' : `Continuar: ${nextRecommended.title}`}
+            {completedCount === 0 ? 'Empezar Lección 1' : `Continuar: ${nextRecommended.title}`}
           </button>
           <button
             id="btn-quick-tuner"
@@ -80,34 +81,32 @@ export function PracticePathView({
         </div>
       </section>
 
-      <section className="studio-panel range-banner" aria-label="Resumen de rango vocal">
+      <section className="studio-panel range-banner" aria-label="Resumen de tu voz">
         <div className="range-banner-stats">
           <div className="stat-pair">
             <span className="stat-label">Tu rango vocal</span>
             <span className="stat-value mono">
-              {formatMidiNote(vocalRange.minMidi, notation)} —{' '}
+              {formatMidiNote(vocalRange.minMidi, notation)} –{' '}
               {formatMidiNote(vocalRange.maxMidi, notation)}
             </span>
           </div>
 
           <div className="stat-pair">
-            <span className="stat-label">Centro cómodo</span>
+            <span className="stat-label">Nota central cómoda</span>
             <span className="stat-value mono">
               {formatMidiNote(vocalRange.comfortCenterMidi, notation)}
             </span>
           </div>
 
           <div className="stat-pair">
-            <span className="stat-label">Estado</span>
-            <span className="stat-value" style={{ fontSize: '0.9rem' }}>
-              {presetLabel}
-            </span>
+            <span className="stat-label">Perfil</span>
+            <span className="stat-value">{presetLabel}</span>
           </div>
 
           <div className="stat-pair">
-            <span className="stat-label">Avance en ruta</span>
-            <span className="stat-value mono">
-              {completedCount} / {totalExercises} superados
+            <span className="stat-label">Progreso</span>
+            <span className="stat-value mono" style={{ color: 'var(--accent-text)' }}>
+              {completedCount} / {totalExercises} lecciones
             </span>
           </div>
         </div>
@@ -123,36 +122,32 @@ export function PracticePathView({
         </button>
       </section>
 
-      <div className="coach-tip-bar" style={{ marginBottom: '26px' }}>
-        <Volume2 size={17} style={{ color: 'var(--accent)', flexShrink: 0, marginTop: '2px' }} />
-        <div>
-          <strong>Antes de cantar:</strong> mantén los hombros sueltos, respira tranquilo expandiendo
-          el abdomen y usa volumen cómodo (como al hablar claro). Si activas el piano guía mientras
-          cantas, usa audífonos para que el micrófono capte solo tu voz.
-        </div>
-      </div>
-
-      <div className="level-list">
+      <div className="unit-list">
         {CURRICULUM_LEVELS.map((level) => {
           const levelPassed = level.exercises.filter(
             (ex) => bestByExercise[ex.id]?.passed,
           ).length;
+          const cleanTitle = level.title.replace(/^Nivel \d+\s*·\s*/, '');
 
           return (
-            <section key={level.id} className="level-section">
-              <div className="level-header">
+            <section key={level.id} className="unit-block">
+              <div className={`unit-banner unit-banner-${level.id}`}>
                 <div>
-                  <h2>{level.title}</h2>
-                  <div className="level-meta">{level.summary}</div>
+                  <div className="unit-banner-eyebrow">Unidad {level.id}</div>
+                  <h2>{cleanTitle}</h2>
+                  <p>{level.summary}</p>
                 </div>
-                <span className="mono level-meta">
-                  {levelPassed}/{level.exercises.length} completados
+                <span className="unit-progress-pill mono">
+                  {levelPassed} / {level.exercises.length} completas
                 </span>
               </div>
 
-              <div className="exercise-grid">
+              <div className="lesson-path">
                 {level.exercises.map((exercise) => {
                   const best = bestByExercise[exercise.id];
+                  const isNext = nextRecommended.id === exercise.id;
+                  const isPassed = Boolean(best?.passed);
+                  const guide = getVocalGuideForExercise(exercise.id);
                   const preview = transposeExerciseToRange(exercise, vocalRange, 1);
                   const spanLabel =
                     preview.minMidi === preview.maxMidi
@@ -167,17 +162,27 @@ export function PracticePathView({
                       key={exercise.id}
                       id={`exercise-card-${exercise.id}`}
                       type="button"
-                      className="exercise-card"
+                      className={`lesson-card ${isNext ? 'is-next' : ''}`}
                       onClick={() => onSelectExercise(exercise)}
                     >
                       <div>
-                        <div className="exercise-card-top">
-                          <span className="exercise-tag">{exercise.focusTag}</span>
-                          <div className="stars-row" aria-label={`${best?.bestStars ?? 0} de 3 estrellas`}>
+                        <div className="lesson-card-top">
+                          <span
+                            className={`lesson-step-circle ${
+                              isPassed ? 'done' : isNext ? 'next' : ''
+                            }`}
+                          >
+                            {isPassed ? <Check size={17} strokeWidth={3} /> : exercise.order}
+                          </span>
+
+                          <div
+                            className="stars-row"
+                            aria-label={`${best?.bestStars ?? 0} de 3 estrellas`}
+                          >
                             {[1, 2, 3].map((n) => (
                               <Star
                                 key={n}
-                                size={14}
+                                size={15}
                                 className={(best?.bestStars ?? 0) >= n ? 'filled' : ''}
                               />
                             ))}
@@ -186,9 +191,14 @@ export function PracticePathView({
 
                         <h3>{exercise.title}</h3>
                         <p>{exercise.subtitle}</p>
+
+                        <div className="gesture-mini-pill">
+                          <Smile size={14} style={{ color: 'var(--sky-text)', flexShrink: 0 }} />
+                          <span>{guide.mouthCueShort}</span>
+                        </div>
                       </div>
 
-                      <div className="exercise-card-footer">
+                      <div className="lesson-card-footer">
                         <span className="exercise-span mono">{spanLabel}</span>
 
                         {best ? (
@@ -197,19 +207,17 @@ export function PracticePathView({
                               best.passed ? 'status-afinado' : 'status-cerca'
                             }`}
                           >
-                            {best.passed && <CheckCircle2 size={12} />}
                             {best.bestScore}%
                           </span>
                         ) : (
                           <span
-                            className="mono"
                             style={{
-                              fontSize: '0.78rem',
-                              fontWeight: 700,
-                              color: 'var(--accent)',
+                              fontSize: '0.82rem',
+                              fontWeight: 900,
+                              color: isNext ? 'var(--accent-text)' : 'var(--sky-text)',
                             }}
                           >
-                            Practicar →
+                            {isNext ? 'Empezar →' : 'Ver guía →'}
                           </span>
                         )}
                       </div>

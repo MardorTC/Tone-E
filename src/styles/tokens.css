@@ -1,48 +1,78 @@
 :root {
-  /* Studio surfaces — obsidian charcoal without purple hues */
-  --bg-canvas: #0b0e13;
-  --bg-surface: #131821;
-  --bg-surface-elevated: #1a202c;
-  --bg-recessed: #0e1219;
-  --bg-hover: #212836;
+  /* Clean, bright, Duolingo-inspired friendly light palette */
+  --bg-canvas: #f7f9fc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-recessed: #f1f5f9;
+  --bg-hover: #f3f7fb;
 
-  /* Hairlines & borders */
-  --border-subtle: rgba(255, 255, 255, 0.075);
-  --border-medium: rgba(255, 255, 255, 0.13);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  /* Crisp tactile borders */
+  --border-subtle: #e5eaf0;
+  --border-medium: #d5dde7;
+  --border-strong: #bcc8d6;
 
   /* Typography */
-  --text-primary: #eef2f7;
-  --text-secondary: #9aa5b6;
-  --text-muted: #6c778a;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --text-primary: #25303d;
+  --text-secondary: #566577;
+  --text-muted: #7f8fa3;
+  --font-sans: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Studio hardware accent — warm amber/gold */
-  --accent: #f0a830;
-  --accent-hover: #f6b84d;
-  --accent-dim: rgba(240, 168, 48, 0.14);
-  --accent-ink: #120d04;
+  /* Primary playful emerald green (Duolingo-inspired) */
+  --accent: #58cc02;
+  --accent-hover: #4ec000;
+  --accent-lip: #46a302;
+  --accent-dim: #ecfad9;
+  --accent-ink: #ffffff;
+  --accent-text: #3a8600;
+
+  /* Secondary sky blue */
+  --sky: #1cb0f6;
+  --sky-hover: #14a2e6;
+  --sky-lip: #168ec7;
+  --sky-dim: #e7f6ff;
+  --sky-text: #0f76a8;
+
+  /* Sunny reward gold */
+  --gold: #ffc800;
+  --gold-lip: #e0aa00;
+  --gold-dim: #fff7d6;
+  --gold-text: #996b00;
 
   /* Functional vocal feedback colors */
-  --tune-good: #26c281;
-  --tune-good-bg: rgba(38, 194, 129, 0.13);
-  --tune-close: #f0a830;
-  --tune-close-bg: rgba(240, 168, 48, 0.14);
-  --tune-off: #ea5455;
-  --tune-off-bg: rgba(234, 84, 85, 0.14);
-  --tune-octave: #56b4e9;
-  --tune-octave-bg: rgba(86, 180, 233, 0.14);
+  --tune-good: #2bb656;
+  --tune-good-bg: #e7f9ed;
+  --tune-good-text: #1c7c3a;
+  --tune-close: #f59e0b;
+  --tune-close-bg: #fff6df;
+  --tune-close-text: #a16207;
+  --tune-off: #ff4b4b;
+  --tune-off-lip: #d93636;
+  --tune-off-bg: #ffeded;
+  --tune-off-text: #c22525;
+  --tune-octave: #1cb0f6;
+  --tune-octave-bg: #e7f6ff;
+  --tune-octave-text: #0e72a3;
 
-  /* Radii & shadows */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
-  --shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.35);
-  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
+  /* Unit header palette */
+  --unit-1: #58cc02;
+  --unit-1-lip: #46a302;
+  --unit-2: #1cb0f6;
+  --unit-2-lip: #168ec7;
+  --unit-3: #00b894;
+  --unit-3-lip: #009275;
+  --unit-4: #ff9600;
+  --unit-4-lip: #d97d00;
+  --unit-5: #f05478;
+  --unit-5-lip: #c93b5d;
 
-  /* Layout */
-  --max-width: 1140px;
-  --header-height: 64px;
+  /* Radii & tactile shadows */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --shadow-card: 0 2px 0 var(--border-subtle);
+  --shadow-modal: 0 20px 50px rgba(31, 45, 61, 0.22);
+
+  --max-width: 1040px;
 }

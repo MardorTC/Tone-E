@@ -161,7 +161,7 @@ export function DiagnosticReport({
               cy="46"
               r={radius}
               fill="none"
-              stroke="rgba(255,255,255,0.08)"
+              stroke="#e5eaf0"
               strokeWidth="8"
             />
             <circle
@@ -304,7 +304,7 @@ export function DiagnosticReport({
       {/* Plain-Language Diagnosis: What went right vs What went wrong */}
       <section className="feedback-columns">
         <div className="studio-panel feedback-panel">
-          <h3 style={{ color: 'var(--tune-good)' }}>
+          <h3 style={{ color: 'var(--tune-good-text)' }}>
             <CheckCircle2 size={18} />
             Lo que hiciste bien
           </h3>
@@ -325,7 +325,7 @@ export function DiagnosticReport({
         </div>
 
         <div className="studio-panel feedback-panel">
-          <h3 style={{ color: 'var(--accent)' }}>
+          <h3 style={{ color: 'var(--tune-close-text)' }}>
             <AlertTriangle size={18} />
             Qué salió mal y cómo corregirlo
           </h3>
@@ -449,14 +449,14 @@ export function DiagnosticReport({
                       fontWeight: 700,
                       color:
                         item.status === 'afinado'
-                          ? 'var(--tune-good)'
+                          ? 'var(--tune-good-text)'
                           : item.status === 'cerca'
-                            ? 'var(--tune-close)'
+                            ? 'var(--tune-close-text)'
                             : item.status === 'octava'
-                              ? 'var(--tune-octave)'
+                              ? 'var(--tune-octave-text)'
                               : item.status === 'sin_voz'
                                 ? 'var(--text-muted)'
-                                : '#ff8586',
+                                : 'var(--tune-off-text)',
                     }}
                   >
                     {item.status === 'sin_voz'

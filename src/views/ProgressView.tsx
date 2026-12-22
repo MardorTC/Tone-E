@@ -161,14 +161,14 @@ export function ProgressView({
                     y1={y}
                     x2={chartW - padX}
                     y2={y}
-                    stroke="rgba(255,255,255,0.07)"
-                    strokeWidth="1"
+                    stroke="#e5eaf0"
+                    strokeWidth="1.5"
                   />
                   <text
                     x={padX - 8}
                     y={y + 4}
                     textAnchor="end"
-                    fill="#6c778a"
+                    fill="#7f8fa3"
                     fontSize="10"
                     fontFamily="JetBrains Mono, monospace"
                   >
@@ -181,8 +181,8 @@ export function ProgressView({
             {pointsOverall.length > 1 && (
               <polyline
                 fill="none"
-                stroke="#f0a830"
-                strokeWidth="2.6"
+                stroke="#1cb0f6"
+                strokeWidth="3"
                 strokeLinejoin="round"
                 strokeLinecap="round"
                 points={polylineOverall}
@@ -194,10 +194,10 @@ export function ProgressView({
                 <circle
                   cx={pt.x}
                   cy={pt.y}
-                  r="4.5"
-                  fill={pt.s.passed ? '#26c281' : '#f0a830'}
-                  stroke="#0b0e13"
-                  strokeWidth="2"
+                  r="5.5"
+                  fill={pt.s.passed ? '#58cc02' : '#ff9600'}
+                  stroke="#ffffff"
+                  strokeWidth="2.5"
                 />
                 <title>
                   {`${pt.s.exerciseTitle}: ${pt.s.overallScore}% (${formatSignedCents(
